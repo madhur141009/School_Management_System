@@ -7,15 +7,19 @@ const seedAdmin = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB for seeding...');
 
-    const adminExists = await User.findOne({ email: 'admin@school.com' });
+    // Remove legacy admin if it exists
+    await User.findOneAndDelete({ email: 'admin@school.com' });
+    console.log('Legacy admin account removed.');
+
+    const adminExists = await User.findOne({ email: 'admin@srsm.in' });
     if (adminExists) {
-      console.log('Admin already exists.');
+      console.log('Admin account (admin@srsm.in) already exists.');
       process.exit(0);
     }
 
     const admin = new User({
       name: 'School Admin',
-      email: 'admin@school.com',
+      email: 'admin@srsm.in',
       password: '123456',
       role: 'admin'
     });
