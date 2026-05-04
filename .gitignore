@@ -3,6 +3,13 @@ node_modules/
 .pnp
 .pnp.js
 
+# Local Database (Glitch Prevention)
+backend/mongodb_data/
+
+# Python Virtual Env
+python_service/venv/
+__pycache__/
+
 # Testing
 coverage/
 
