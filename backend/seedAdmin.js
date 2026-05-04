@@ -7,13 +7,9 @@ const seedAdmin = async () => {
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected to MongoDB for seeding...');
 
-    // Remove new admin if it exists
-    await User.findOneAndDelete({ email: 'admin@srsm.in' });
-    console.log('srsm.in account removed.');
-
     const adminExists = await User.findOne({ email: 'admin@school.com' });
     if (adminExists) {
-      console.log('Admin account (admin@school.com) already exists.');
+      console.log('Admin already exists.');
       process.exit(0);
     }
 
@@ -25,7 +21,7 @@ const seedAdmin = async () => {
     });
 
     await admin.save();
-    console.log('Original admin user seeded successfully!');
+    console.log('Admin user seeded successfully!');
     process.exit(0);
   } catch (error) {
     console.error('Error seeding admin:', error);
