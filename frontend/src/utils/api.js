@@ -1,7 +1,11 @@
 import axios from 'axios';
 
+const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : 'http://localhost:5000/api',
+  baseURL: isLocalhost 
+    ? 'http://localhost:5000/api' 
+    : 'https://school-backend-wevc.onrender.com/api',
 });
 
 api.interceptors.request.use(
