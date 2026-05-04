@@ -50,7 +50,7 @@ const Layout = () => {
         ></div>
       )}
 
-      {/* Sidebar */}
+      {/* Sidebar (Mobile Only) */}
       <aside className={`sidebar ${isSidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
           <div style={{
@@ -66,7 +66,7 @@ const Layout = () => {
             <BrainCircuit size={24} color="white" />
           </div>
           <h3 className="text-gradient" style={{ fontSize: '1.25rem' }}>Smart School AI</h3>
-          <button className="mobile-close" onClick={closeSidebar} style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}>
+          <button className="mobile-close" onClick={closeSidebar}>
             <X size={24} />
           </button>
         </div>
@@ -86,79 +86,75 @@ const Layout = () => {
               <span>{item.name}</span>
             </Link>
           ))}
-        </nav>
-
-        <div style={{ padding: '1.5rem', borderTop: '1px solid var(--border)' }}>
-          <div className="glass-card" style={{ padding: '1rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'var(--glass-heavy)', display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'center' }}>
-              <User size={18} className="text-secondary" />
-            </div>
-            <div style={{ overflow: 'hidden' }}>
-              <p style={{ fontSize: '0.875rem', fontWeight: '600', color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{user?.name}</p>
-              <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'capitalize' }}>{user?.role}</p>
-            </div>
+          <div style={{ padding: '1rem', borderTop: '1px solid var(--border)', marginTop: '1rem' }}>
+            <button className="btn btn-danger" onClick={handleLogout} style={{ width: '100%', gap: '0.75rem' }}>
+              <LogOut size={16} /> Logout
+            </button>
           </div>
-          <button className="btn btn-secondary" onClick={handleLogout} style={{ width: '100%', marginTop: '1rem', gap: '0.75rem' }}>
-            <LogOut size={16} /> Logout
-          </button>
-        </div>
+        </nav>
       </aside>
 
       {/* Main Content */}
-      <main className="main-content">
-        {/* Topbar */}
+      <main className="main-content" style={{ marginLeft: window.innerWidth > 1024 ? '0' : 'var(--sidebar-width)' }}>
+        {/* Topbar / Horizontal Nav */}
         <header className="topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
-            <button className="mobile-toggle" onClick={toggleSidebar} style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer', display: 'none' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <button className="mobile-toggle" onClick={toggleSidebar} style={{ background: 'none', border: 'none', color: 'var(--text-primary)', cursor: 'pointer' }}>
               <Menu size={24} />
             </button>
-            <div style={{ position: 'relative', display: 'none' /* Hidden for now */ }}>
-              <Search size={18} style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-              <input 
-                type="text" 
-                placeholder="Search..." 
-                className="form-control" 
-                style={{ width: '300px', paddingLeft: '2.75rem', height: '42px', background: 'var(--glass)' }}
-              />
+            <div className="desktop-logo" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+               <BrainCircuit size={28} className="text-primary" />
+               <h3 className="text-gradient" style={{ fontSize: '1.25rem', margin: 0 }}>Smart School AI</h3>
             </div>
-            <h2 style={{ fontSize: '1.5rem', fontWeight: '700' }}>
-              {navItems.find(item => item.path === location.pathname)?.name || 'Dashboard'}
-            </h2>
           </div>
+
+          <nav className="desktop-nav">
+            {navItems.map((item) => (
+              <Link 
+                key={item.path} 
+                to={item.path} 
+                className={`desktop-nav-item ${location.pathname === item.path ? 'active' : ''}`}
+              >
+                {item.icon}
+                <span>{item.name}</span>
+              </Link>
+            ))}
+          </nav>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <button className="btn btn-secondary" style={{ padding: '0.625rem', borderRadius: '12px' }}>
-              <Bell size={20} />
-            </button>
-            <div style={{ height: '24px', width: '1px', background: 'var(--border)', margin: '0 0.5rem' }}></div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <div style={{ textAlign: 'right', display: 'none' /* Responsive */ }}>
-                <p style={{ fontSize: '0.875rem', fontWeight: '600' }}>{user?.name}</p>
-                <span className="badge badge-info" style={{ fontSize: '10px' }}>{user?.role}</span>
+            <div className="user-profile-nav" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ textAlign: 'right', display: window.innerWidth > 768 ? 'block' : 'none' }}>
+                <p style={{ fontSize: '0.875rem', fontWeight: '600', margin: 0 }}>{user?.name}</p>
+                <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{user?.role}</span>
               </div>
-              <div style={{ 
-                width: '42px', 
-                height: '42px', 
-                borderRadius: '12px', 
-                background: 'linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%)',
-                padding: '2px'
-              }}>
-                <div style={{ width: '100%', height: '100%', borderRadius: '10px', background: 'var(--bg-sidebar)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <User size={20} className="text-primary" />
-                </div>
-              </div>
+              <button 
+                className="btn btn-secondary" 
+                onClick={handleLogout}
+                title="Logout"
+                style={{ padding: '0.5rem', borderRadius: '10px' }}
+              >
+                <LogOut size={18} />
+              </button>
             </div>
           </div>
         </header>
 
         {/* Content Area */}
-        <div className="content-area animate-fade-in">
+        <div className="content-area animate-fade-in" style={{ padding: '2rem' }}>
           <Outlet />
         </div>
       </main>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        @media (max-width: 768px) {
+        @media (min-width: 1025px) {
+          .sidebar { display: none !important; }
+          .main-content { margin-left: 0 !important; }
+          .mobile-toggle { display: none !important; }
+          .desktop-logo { display: flex !important; }
+        }
+        @media (max-width: 1024px) {
+          .desktop-nav { display: none !important; }
+          .desktop-logo { display: none !important; }
           .mobile-toggle { display: block !important; }
         }
       `}} />

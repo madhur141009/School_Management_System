@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../utils/api';
-import { Plus, Camera, X, Trash2 } from 'lucide-react';
+import { Plus, Camera, X, Trash2, User, Search, GraduationCap, Upload } from 'lucide-react';
 
 const TeacherManagement = () => {
   const [teachers, setTeachers] = useState([]);
@@ -138,13 +138,9 @@ const TeacherManagement = () => {
               <label className="form-label">Email Address</label>
               <input type="email" className="form-control" placeholder="john@school.com" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} required />
             </div>
-            <div className="form-group">
-              <label className="form-label">Department</label>
-              <input type="text" className="form-control" placeholder="e.g. Mathematics" value={formData.department} onChange={e => setFormData({...formData, department: e.target.value})} />
-            </div>
-            <div className="form-group">
-              <label className="form-label">Subjects (comma separated)</label>
-              <input type="text" className="form-control" value={formData.subjects} onChange={e => setFormData({...formData, subjects: e.target.value})} placeholder="e.g. Calculus, Algebra" />
+            <div className="form-group" style={{ gridColumn: 'span 2' }}>
+              <label className="form-label">Subjects</label>
+              <input type="text" className="form-control" placeholder="e.g. Mathematics, Physics" value={formData.department} onChange={e => setFormData({...formData, department: e.target.value})} />
             </div>
             <div className="form-group">
               <label className="form-label">Eligible Wings</label>
@@ -182,8 +178,21 @@ const TeacherManagement = () => {
             <div>
               <video ref={videoRef} autoPlay playsInline style={{ width: '300px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-color)' }}></video>
               <canvas ref={canvasRef} style={{ display: 'none' }}></canvas>
-              <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+              <div style={{ textAlign: 'center', marginTop: '1rem', display: 'flex', gap: '1rem', justifyContent: 'center' }}>
                 <button className="btn btn-secondary" onClick={captureImage}>Capture Frame</button>
+                <label className="btn btn-secondary" style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                  <Upload size={16} /> Upload
+                  <input type="file" style={{ display: 'none' }} accept="image/*" onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onloadend = () => {
+                        setCapturedImages([...capturedImages, reader.result]);
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }} />
+                </label>
               </div>
             </div>
             
@@ -210,8 +219,8 @@ const TeacherManagement = () => {
             <thead>
               <tr>
                 <th>Teacher Details</th>
-                <th>Department</th>
-                <th>Academic Focus</th>
+                <th>Subjects</th>
+                <th>Academic Wings</th>
                 <th>Status</th>
                 <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
@@ -232,12 +241,7 @@ const TeacherManagement = () => {
                   </td>
                   <td><span className="text-secondary">{teacher.department || 'N/A'}</span></td>
                   <td>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.25rem' }}>
-                      {teacher.subjects.map((s, i) => (
-                        <span key={i} style={{ fontSize: '11px', background: 'var(--glass)', padding: '2px 6px', borderRadius: '4px' }}>{s}</span>
-                      ))}
-                    </div>
-                    <div className="text-muted" style={{ fontSize: '11px', marginTop: '0.25rem' }}>{teacher.eligibleWings.join(', ')}</div>
+                    <div className="text-muted" style={{ fontSize: '11px' }}>{teacher.eligibleWings.join(', ')}</div>
                   </td>
                   <td>
                     {teacher.hasRegisteredFace ? (
