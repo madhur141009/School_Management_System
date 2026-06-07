@@ -16,7 +16,7 @@ const seedAdmin = async () => {
     const admin = new User({
       name: 'School Admin',
       email: 'admin@school.com',
-      password: '123456',
+      password: 'srsm_admin',
       role: 'admin'
     });
 
